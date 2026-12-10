@@ -276,10 +276,21 @@
     #readout .rt { font-size: min(13px, 3.3vw); } /* tagline line 1 stays on one line on narrow phones */
     #readout .rd { font-size: 13px; }
   }
+  /* until the VGA font is loaded, don't show anything drawn in the fallback font */
+  html:not(.font-ok) #stage, html:not(.font-ok) #readout, html:not(.font-ok) #strip { visibility: hidden; }
+
+  /* top strip: random CGA colour per visit, time-of-day line */
+  #strip {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    font: 16px/1 'IBM VGA', 'Courier New', monospace; text-align: center;
+    padding: 10px 12px; background: var(--sbg, #FF55FF); color: var(--sfg, #000);
+  }
+  @media (max-width: 760px) { #strip { font-size: 13px; padding: 9px 10px; } }
 </style>
 </head>
 <body>
 
+<div id="strip"></div>
 <canvas id="stage"></canvas>
 <nav class="sr-only" aria-label="rooms">
   <a href="/childhood-home">[ 01 ] home is a place</a>
@@ -298,6 +309,24 @@
   <div class="rh">&nbsp;</div>
 </div>
 
+<script>
+/* top strip: colour picked at random each visit, line depends on time & day */
+(() => {
+  const C = [['#FF55FF','#000'], ['#0000AA','#FFFF55'], ['#AA0000','#FFF'], ['#55FFFF','#000']];
+  const [bg, fg] = C[Math.floor(Math.random() * C.length)];
+  const el = document.getElementById('strip');
+  el.style.setProperty('--sbg', bg); el.style.setProperty('--sfg', fg);
+  const h = new Date().getHours(), d = new Date().getDay();
+  const t = h >= 5 && h < 11 ? 'good morning, early one'
+          : h >= 11 && h < 17 ? 'good afternoon \u2014 prime scrolling hours'
+          : h >= 17 && h < 23 ? 'good evening, take it slow'
+          : 'up late? same';
+  const pool = [t];
+  if (d === 5) pool.push('happy friday', 'happy friday');
+  if (d === 0 || d === 6) pool.push('weekend browsing, respect');
+  el.textContent = pool[Math.floor(Math.random() * pool.length)];
+})();
+</script>
 <script>
 /* ============================================================
    ASCII house renderer.
@@ -405,13 +434,17 @@
     const roofRows = 7;
     // keep the house above the caption block at the bottom
     const capRow = Math.floor(capTop / cellH) - 1;
-    const bodyRows = Math.max(12, Math.min(19, capRow - 2 - roofRows));
+    let bodyRows = Math.max(12, Math.min(19, capRow - 2 - roofRows));
     const left = Math.floor((nCols - span) / 2);
     const right = left + span - 1;
     const mid = Math.floor((left + right) / 2);
 
+    // first row free of the top strip (+ one row of air)
+    const stripEl = document.getElementById('strip');
+    const topRow = stripEl ? Math.ceil(stripEl.getBoundingClientRect().bottom / cellH) + 1 : 2;
     let peak = Math.max(4, Math.floor((nRows - (roofRows + bodyRows)) / 2) - 3);
-    peak = Math.max(2, Math.min(peak, capRow - (roofRows + bodyRows)));
+    peak = Math.max(topRow, Math.min(peak, capRow - (roofRows + bodyRows)));
+    if (peak + roofRows + bodyRows > capRow) bodyRows = Math.max(10, capRow - roofRows - peak);
     const eaves = peak + roofRows;
     const base = eaves + bodyRows;
 
@@ -756,10 +789,10 @@
 
   // re-measure once the web font is ready (canvas needs the real glyph metrics)
   if (document.fonts && document.fonts.ready) {
-    document.fonts.load("16px 'IBM VGA'").then(() => {
-      document.fonts.ready.then(() => { measure(); scene = null; });
-    });
-  }
+    const reveal = () => { measure(); scene = null; document.documentElement.classList.add('font-ok'); };
+    document.fonts.load("16px 'IBM VGA'").then(() => document.fonts.ready.then(reveal), reveal);
+    setTimeout(() => document.documentElement.classList.add('font-ok'), 2500); // never stay blank
+  } else document.documentElement.classList.add('font-ok');
 })();
 </script>
 <script>
