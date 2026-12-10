@@ -286,12 +286,22 @@
     padding: 10px 12px; background: var(--sbg, #FF55FF); color: var(--sfg, #000);
   }
   @media (max-width: 760px) { #strip { font-size: 13px; padding: 9px 10px; } }
+  #strip .langbtn { position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+  #strip .langbtn:hover { text-decoration: none; }
+  @media (max-width: 760px) { #strip .langbtn { right: 10px; } }
   html { overscroll-behavior: none; }
 </style>
+<script>
+(function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
+window.L=function(e,f){return d.classList.contains('fr')?f:e;};
+window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{localStorage.setItem('lang',fr?'fr':'en');}catch(e){}document.dispatchEvent(new Event('langchange'));};})();
+</script>
+<style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
 
-<div id="strip"></div>
+<div id="strip"><span class="msg"></span><button type="button" class="langbtn" aria-label="language"><span lang="en">FR</span><span lang="fr">EN</span></button></div>
 <canvas id="stage"></canvas>
 <nav class="sr-only" aria-label="rooms">
   <a href="/childhood-home">[ 01 ] home is a place</a>
@@ -318,14 +328,20 @@
   const el = document.getElementById('strip');
   el.style.setProperty('--sbg', bg); el.style.setProperty('--sfg', fg);
   const h = new Date().getHours(), d = new Date().getDay();
-  const t = h >= 5 && h < 11 ? 'good morning, early one'
-          : h >= 11 && h < 17 ? 'good afternoon \u2014 prime scrolling hours'
-          : h >= 17 && h < 23 ? 'good evening, take it slow'
-          : 'up late? same';
+  const t = h >= 5 && h < 11 ? ['good morning, early one', 'bonjour, lève-tôt']
+          : h >= 11 && h < 17 ? ['good afternoon \u2014 prime scrolling hours', 'bon après-midi, l\u2019heure du scroll']
+          : h >= 17 && h < 23 ? ['good evening, take it slow', 'bonsoir, on ralentit']
+          : ['up late? same', 'debout si tard\u00a0? moi aussi'];
   const pool = [t];
-  if (d === 5) pool.push('happy friday', 'happy friday');
-  if (d === 0 || d === 6) pool.push('weekend browsing, respect');
-  el.textContent = pool[Math.floor(Math.random() * pool.length)];
+  const fri = ['happy friday', 'bon vendredi'];
+  if (d === 5) pool.push(fri, fri);
+  if (d === 0 || d === 6) pool.push(['weekend browsing, respect', 'on scrolle le week-end, respect']);
+  const pick = pool[Math.floor(Math.random() * pool.length)];
+  const msg = el.querySelector('.msg');
+  const paint = () => { msg.textContent = L(pick[0], pick[1]); };
+  paint();
+  document.addEventListener('langchange', paint);
+  el.querySelector('.langbtn').addEventListener('click', () => setLang(!document.documentElement.classList.contains('fr')));
 })();
 </script>
 <script>
@@ -724,9 +740,10 @@
     }
     return null;
   }
-  const TAGLINE = 'games made from texture scans,\nsound recordings and archives';
+  const tagline = () => L('games made from texture scans,\nsound recordings and archives', 'des jeux faits de scans de textures,\nd\u2019enregistrements sonores et d\u2019archives');
   const rh = readout.querySelector('.rh');
-  rh.textContent = '\u21B3 tap again or tap here to open';
+  const paintHint = () => { rh.textContent = L('\u21B3 tap again or tap here to open', '\u21B3 touchez encore ou ici pour ouvrir'); };
+  paintHint();
   function setActive(id) {
     if (activeId === id) return;
     const prev = activeId; activeId = id;
@@ -736,7 +753,7 @@
   function show(id) {
     const p = PLACES[id]; if (!p) return;
     setActive(id);
-    rt.textContent = id === '00' ? '[ 00 ] about \u2192' : '[ ' + id + ' ] ' + p.label + ' \u2192';
+    rt.textContent = id === '00' ? '[ 00 ] ' + L('about', '\u00e0 propos') + ' \u2192' : '[ ' + id + ' ] ' + p.label + ' \u2192';
     rd.innerHTML = '&nbsp;'; // no descriptions on hover: just the number and the name
     readout.classList.add('sel');
     if (coarse) document.body.classList.add('hot'); // touch only: second tap opens
@@ -744,7 +761,7 @@
   // resting state: nothing selected, readout shows the experiment + tagline
   function leave() {
     setActive(null); armed = null;
-    rt.textContent = TAGLINE; rd.innerHTML = '&nbsp;';
+    rt.textContent = tagline(); rd.innerHTML = '&nbsp;';
     readout.classList.remove('sel'); document.body.classList.remove('hot');
   }
   const open = id => { const p = PLACES[id]; if (p && p.go) window.location.href = p.go; };
@@ -784,6 +801,7 @@
   window.addEventListener('resize', () => { measure(); scene = null; });
   measure();
   leave();
+  document.addEventListener('langchange', () => { paintHint(); if (activeId) show(activeId); else rt.textContent = tagline(); });
   raf = requestAnimationFrame(loop);
 
   const stmtOpen = false; // statement overlay removed; text now lives on about page

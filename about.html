@@ -91,7 +91,15 @@
     .frame.is-empty { aspect-ratio:4/3; }
   }
   html { overscroll-behavior: none; }
+  .langbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+  .langbtn:hover { background:#fff; color:#000; text-decoration:none; }
 </style>
+<script>
+(function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
+window.L=function(e,f){return d.classList.contains('fr')?f:e;};
+window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{localStorage.setItem('lang',fr?'fr':'en');}catch(e){}document.dispatchEvent(new Event('langchange'));};})();
+</script>
+<style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -104,7 +112,7 @@
   <div class="gap" aria-hidden="true"></div>
 
   <div class="lead">
-    <p>Polina Burushina, artist based near Paris, France.</p>
+    <p><span lang="en">Polina Burushina, artist based near Paris, France.</span><span lang="fr">Polina Burushina, artiste basée près de Paris, France.</span></p>
   </div>
 
   <!-- HIDDEN (temporarily): TVs image
@@ -114,28 +122,28 @@
   -->
 
   <section class="cv" aria-label="CV">
-    <h3>exhibitions &amp; projects</h3>
+    <h3><span lang="en">exhibitions &amp; projects</span><span lang="fr">expositions &amp; projets</span></h3>
     <ul>
-      <li><span class="y">2026</span>Moulin Méli Mêl’eaux art residency, Varinfroy, France: <a href="/"><em>serial experiments polina</em></a>, series of games built on real places.</li>
-      <li><span class="y">2026</span>Journées du patrimoine, France: <a href="https://www.baladesonore-crouysurourcq.fr/" target="_blank" rel="noopener"><em>Balade sonore à Crouy-sur-Ourcq</em></a>. Co-author, with Konstantin Troitckii.</li>
-      <li><span class="y">2025</span>Le Club, Crouy-sur-Ourcq, France: <a href="https://troitskysound.com/#synesthetic-space" target="_blank" rel="noopener"><em>Synesthetic Space</em></a>. Group exhibition.</li>
-      <li><span class="y">2023</span>Tbilisi, Georgia: <em>For Friends Function</em>, series of experimental music and art events. Curator.</li>
-      <li><span class="y">2023</span>TSUM Art Gallery, Rudny, Kazakhstan: <a href="https://www.artrabbit.com/events/dualism" target="_blank" rel="noopener"><em>Dualism</em></a>. Group exhibition.</li>
+      <li><span class="y">2026</span><span lang="en">Moulin Méli Mêl’eaux art residency, Varinfroy, France: <a href="/"><em>serial experiments polina</em></a>, series of games built on real places.</span><span lang="fr">Résidence d’artistes Moulin Méli Mêl’eaux, Varinfroy, France : <a href="/"><em>serial experiments polina</em></a>, série de jeux construits à partir de lieux réels.</span></li>
+      <li><span class="y">2026</span><span lang="en">Journées du patrimoine, France: <a href="https://www.baladesonore-crouysurourcq.fr/" target="_blank" rel="noopener"><em>Balade sonore à Crouy-sur-Ourcq</em></a>. Co-author, with Konstantin Troitckii.</span><span lang="fr">Journées du patrimoine, France : <a href="https://www.baladesonore-crouysurourcq.fr/" target="_blank" rel="noopener"><em>Balade sonore à Crouy-sur-Ourcq</em></a>. Coautrice, avec Konstantin Troitckii.</span></li>
+      <li><span class="y">2025</span><span lang="en">Le Club, Crouy-sur-Ourcq, France: <a href="https://troitskysound.com/#synesthetic-space" target="_blank" rel="noopener"><em>Synesthetic Space</em></a>. Group exhibition.</span><span lang="fr">Le Club, Crouy-sur-Ourcq, France : <a href="https://troitskysound.com/#synesthetic-space" target="_blank" rel="noopener"><em>Synesthetic Space</em></a>. Exposition collective.</span></li>
+      <li><span class="y">2023</span><span lang="en">Tbilisi, Georgia: <em>For Friends Function</em>, series of experimental music and art events. Curator.</span><span lang="fr">Tbilissi, Géorgie : <em>For Friends Function</em>, série d’événements de musique expérimentale et d’art. Commissaire.</span></li>
+      <li><span class="y">2023</span><span lang="en">TSUM Art Gallery, Rudny, Kazakhstan: <a href="https://www.artrabbit.com/events/dualism" target="_blank" rel="noopener"><em>Dualism</em></a>. Group exhibition.</span><span lang="fr">TSUM Art Gallery, Roudny, Kazakhstan : <a href="https://www.artrabbit.com/events/dualism" target="_blank" rel="noopener"><em>Dualism</em></a>. Exposition collective.</span></li>
     </ul>
 
-    <h3>awards</h3>
+    <h3><span lang="en">awards</span><span lang="fr">prix</span></h3>
     <ul>
-      <li><span class="y">2023</span>Winner, Painting | Graphics section, <a href="https://h-c-a-p.com/edition2023" target="_blank" rel="noopener">Hungarian Contemporary Art Prize (H-C-A-P)</a>, Budapest, Hungary, for <em>Emigration</em>.</li>
-      <li><span class="y">2022</span>Grand Prix, <a href="https://lime.hse.ru/news/809446967.html" target="_blank" rel="noopener">LIME XII International Festival of Social Advertising</a>, Moscow, Russia.</li>
-      <li><span class="y">2022</span>1st place, Multiplatform category, <a href="https://lime.hse.ru/news/809446967.html" target="_blank" rel="noopener">LIME XII International Festival of Social Advertising</a>, Moscow, Russia.</li>
-      <li><span class="y">2021</span>Shortlist, <a href="https://www.sostav.ru/publication/adcr-awards-2021-predstavil-short-list-konkursa-50753.html" target="_blank" rel="noopener">Art Directors Club Russia Award (ADCR Award)</a>, Moscow, Russia.</li>
+      <li><span class="y">2023</span><span lang="en">Winner, Painting | Graphics section, <a href="https://h-c-a-p.com/edition2023" target="_blank" rel="noopener">Hungarian Contemporary Art Prize (H-C-A-P)</a>, Budapest, Hungary, for <em>Emigration</em>.</span><span lang="fr">Lauréate, section Painting | Graphics, <a href="https://h-c-a-p.com/edition2023" target="_blank" rel="noopener">Hungarian Contemporary Art Prize (H-C-A-P)</a>, Budapest, Hongrie, pour <em>Emigration</em>.</span></li>
+      <li><span class="y">2022</span><span lang="en">Grand Prix, <a href="https://lime.hse.ru/news/809446967.html" target="_blank" rel="noopener">LIME XII International Festival of Social Advertising</a>, Moscow, Russia.</span><span lang="fr">Grand Prix, <a href="https://lime.hse.ru/news/809446967.html" target="_blank" rel="noopener">LIME XII International Festival of Social Advertising</a>, Moscou, Russie.</span></li>
+      <li><span class="y">2022</span><span lang="en">1st place, Multiplatform category, <a href="https://lime.hse.ru/news/809446967.html" target="_blank" rel="noopener">LIME XII International Festival of Social Advertising</a>, Moscow, Russia.</span><span lang="fr">1<sup>er</sup> prix, catégorie Multiplatform, <a href="https://lime.hse.ru/news/809446967.html" target="_blank" rel="noopener">LIME XII International Festival of Social Advertising</a>, Moscou, Russie.</span></li>
+      <li><span class="y">2021</span><span lang="en">Shortlist, <a href="https://www.sostav.ru/publication/adcr-awards-2021-predstavil-short-list-konkursa-50753.html" target="_blank" rel="noopener">Art Directors Club Russia Award (ADCR Award)</a>, Moscow, Russia.</span><span lang="fr">Shortlist, <a href="https://www.sostav.ru/publication/adcr-awards-2021-predstavil-short-list-konkursa-50753.html" target="_blank" rel="noopener">Art Directors Club Russia Award (ADCR Award)</a>, Moscou, Russie.</span></li>
     </ul>
 
-    <h3>publications &amp; press</h3>
+    <h3><span lang="en">publications &amp; press</span><span lang="fr">publications &amp; presse</span></h3>
     <ul>
       <li><span class="y">2023</span><a href="https://ra.co/features/4275" target="_blank" rel="noopener">Resident Advisor</a>, <em>Tbilisi, Left Bank and a Club Scene in Evolution</em>.</li>
-      <li><span class="y">2023</span>DJ Mag UK, <em>United in Defiance</em>, No. 640.</li>
-      <li><span class="y">2023</span><a href="https://collectartwork.org/post/artbook_volume2" target="_blank" rel="noopener"><em>101 Contemporary Artists, Vol. 2</em></a>, Collect Art, Tbilisi, Georgia. Pp. 50–51.</li>
+      <li><span class="y">2023</span><span lang="en">DJ Mag UK, <em>United in Defiance</em>, No. 640.</span><span lang="fr">DJ Mag UK, <em>United in Defiance</em>, n° 640.</span></li>
+      <li><span class="y">2023</span><span lang="en"><a href="https://collectartwork.org/post/artbook_volume2" target="_blank" rel="noopener"><em>101 Contemporary Artists, Vol. 2</em></a>, Collect Art, Tbilisi, Georgia. Pp. 50–51.</span><span lang="fr"><a href="https://collectartwork.org/post/artbook_volume2" target="_blank" rel="noopener"><em>101 Contemporary Artists, Vol. 2</em></a>, Collect Art, Tbilissi, Géorgie. P. 50–51.</span></li>
     </ul>
   </section>
 
@@ -146,8 +154,9 @@
   <div class="gap" aria-hidden="true"></div>
 
   <footer class="end">
-    <a href="/">&larr; back to the house</a><br>
-    last update 12.2026
+    <a href="/"><span lang="en">&larr; back to the house</span><span lang="fr">&larr; retour à la maison</span></a><br>
+    <span lang="en">last update</span><span lang="fr">dernière mise à jour</span> 12.2026<br>
+    <button type="button" class="langbtn" onclick="setLang(!document.documentElement.classList.contains('fr'))"><span lang="en">français</span><span lang="fr">english</span></button>
   </footer>
 
 </div>

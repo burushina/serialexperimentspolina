@@ -102,7 +102,15 @@
     .frame.is-empty { aspect-ratio:4/3; }
   }
   html { overscroll-behavior: none; }
+  .langbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+  .langbtn:hover { background:#fff; color:#000; text-decoration:none; }
 </style>
+<script>
+(function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
+window.L=function(e,f){return d.classList.contains('fr')?f:e;};
+window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{localStorage.setItem('lang',fr?'fr':'en');}catch(e){}document.dispatchEvent(new Event('langchange'));};})();
+</script>
+<style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -114,22 +122,22 @@
 
   <div class="gap" aria-hidden="true"></div>
 
-  <h1>home is a place</h1>
+  <h1>Home is a place</h1>
 
   <div class="lead">
-    <p>Looking for a third way between “turning the page” and “keeping the door open”, I build a virtual copy of my family house that is being sold, from the scans and recordings I receive. I change certain laws of the place and make it a game of “hot or cold”: a voice guides you, but never says what you are looking for.</p>
-    <p>Exploration game, duration: 10 min</p>
-    <p><a href="https://serialexperimentspolina.itch.io/doppelganger?secret=MAPU4MKwbGlKwVpqwsj3ata5k" target="_blank" rel="noopener">[ play in browser ]</a></p>
+    <p><span lang="en">Looking for a third way between “turning the page” and “keeping the door open”, I build a virtual copy of my family house that is being sold, from the scans and recordings I receive. I change certain laws of the place and make it a game of “hot or cold”: a voice guides you, but never says what you are looking for.</span><span lang="fr">En cherchant une troisième voie entre « tourner la page » et « garder la porte ouverte », je construis une copie virtuelle de la maison de ma famille, mise en vente, à partir des scans et des enregistrements que je reçois. Je change certaines lois du lieu et j’en fais un jeu de « chaud ou froid » : une voix vous guide, mais ne dit jamais ce que vous cherchez.</span></p>
+    <p><span lang="en">Exploration game, duration: 10 min</span><span lang="fr">Jeu d’exploration, durée : 10 min</span></p>
+    <p><span lang="en"><a href="https://serialexperimentspolina.itch.io/doppelganger?secret=MAPU4MKwbGlKwVpqwsj3ata5k" target="_blank" rel="noopener">[ play in browser ]</a></span><span lang="fr"><a href="https://serialexperimentspolina.itch.io/doppelganger?secret=MAPU4MKwbGlKwVpqwsj3ata5k" target="_blank" rel="noopener">[ jouer dans le navigateur ]</a></span></p>
   </div>
   <section class="vid">
     <div class="vframe" id="vframe">
       <video id="vid" src="images/Childhood_home_trailer_v3.mp4" poster="images/Childhood_home_doppelganger_dither_cover.jpg" preload="metadata" playsinline></video>
-      <button type="button" class="vplay" id="vplay">[ watch trailer ]</button>
+      <button type="button" class="vplay" id="vplay"><span lang="en">[ watch trailer ]</span><span lang="fr">[ voir la bande-annonce ]</span></button>
     </div>
     <div class="vbar" aria-label="video controls">
       <span class="track" id="vtrack" aria-hidden="true"></span>
       <span class="time" id="vtime">0:00</span>
-      <button type="button" id="vmute">[ mute ]</button>
+      <button type="button" id="vmute"><span lang="en">[ mute ]</span><span lang="fr">[ couper le son ]</span></button>
     </div>
   </section>
   <section class="figs">
@@ -150,8 +158,8 @@
     </figure>
   </section>
   <div class="pn">
-    <a href="/dollhouse" rel="prev">&larr; [ 04 ] home is a feeling</a>
-    <a href="/artist-residency" rel="next">[ 02 ] home is where you are &rarr;</a>
+    <a href="/dollhouse" rel="prev">&larr; [ 04 ] Home is a feeling</a>
+    <a href="/artist-residency" rel="next">[ 02 ] Home is where you are &rarr;</a>
   </div>
 
   <div class="gap" aria-hidden="true"></div>
@@ -161,8 +169,9 @@
   </div>
 
   <footer class="end">
-    <a href="/">&larr; back to the house</a><br>
-    last update 11.2026
+    <a href="/"><span lang="en">&larr; back to the house</span><span lang="fr">&larr; retour à la maison</span></a><br>
+    <span lang="en">last update</span><span lang="fr">dernière mise à jour</span> 11.2026<br>
+    <button type="button" class="langbtn" onclick="setLang(!document.documentElement.classList.contains('fr'))"><span lang="en">français</span><span lang="fr">english</span></button>
   </footer>
 
 </div>
@@ -238,8 +247,8 @@
     track.textContent = '#'.repeat(k) + '\u00B7'.repeat(n - k);
     time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
     f.classList.toggle('playing', !v.paused && !loading);
-    if (!loading) bPlay.textContent = '[ watch trailer ]';
-    bMute.textContent = v.muted ? '[ unmute ]' : '[ mute ]';
+    if (!loading) bPlay.textContent = L('[ watch trailer ]', '[ voir la bande-annonce ]');
+    bMute.textContent = v.muted ? L('[ unmute ]', '[ activer le son ]') : L('[ mute ]', '[ couper le son ]');
   }
   // while the video is buffering, [ play ] grows dots: [ play. ] [ play.. ] [ play... ]
   let loading = false, dots = 0, dotTimer = null;
@@ -247,7 +256,7 @@
     loading = on; clearInterval(dotTimer);
     if (on) {
       dots = 0;
-      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ watch trailer' + '.'.repeat(dots) + ' ]'; };
+      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ ' + L('watch trailer', 'voir la bande-annonce') + '.'.repeat(dots) + ' ]'; };
       tickDots(); dotTimer = setInterval(tickDots, 400);
     }
     draw();
@@ -263,6 +272,7 @@
   f.addEventListener('click', toggle); // the [ play ] text sits inside the frame
   const cover = new Image(); cover.onload = () => f.classList.add('ready'); cover.src = v.poster;
   bMute.addEventListener('click', () => { v.muted = !v.muted; draw(); });
+  document.addEventListener('langchange', draw);
   track.addEventListener('click', e => {
     if (!v.duration) return;
     const r = track.getBoundingClientRect();

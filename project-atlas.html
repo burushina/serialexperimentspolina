@@ -78,7 +78,15 @@
     .frame.is-empty { aspect-ratio:4/3; }
   }
   html { overscroll-behavior: none; }
+  .langbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+  .langbtn:hover { background:#fff; color:#000; text-decoration:none; }
 </style>
+<script>
+(function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
+window.L=function(e,f){return d.classList.contains('fr')?f:e;};
+window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{localStorage.setItem('lang',fr?'fr':'en');}catch(e){}document.dispatchEvent(new Event('langchange'));};})();
+</script>
+<style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -90,11 +98,11 @@
 
   <div class="gap" aria-hidden="true"></div>
 
-  <h1>home is a feeling</h1>
+  <h1>Home is a feeling</h1>
 
   <div class="lead">
-    <p>The dollhouse, reconstructed from memory and from family archives. To enter it, you have to become one of the insects I loved as a child.</p>
-    <p>Exploration game, duration: 5–10 min</p>
+    <p><span lang="en">The dollhouse, reconstructed from memory and from family archives. To enter it, you have to become one of the insects I loved as a child.</span><span lang="fr">La maison de poupée, reconstituée de mémoire et à partir des archives familiales. Pour y entrer, il faut devenir l’un des insectes que j’adorais enfant.</span></p>
+    <p><span lang="en">Exploration game, duration: 5–10 min</span><span lang="fr">Jeu d’exploration, durée : 5–10 min</span></p>
   </div>
   <section class="figs">
     <figure>
@@ -108,8 +116,8 @@
     </figure>
   </section>
   <div class="pn">
-    <a href="/village-church" rel="prev">&larr; [ 03 ] home is where you return</a>
-    <a href="/childhood-home" rel="next">[ 01 ] home is a place &rarr;</a>
+    <a href="/village-church" rel="prev">&larr; [ 03 ] Home is where you return</a>
+    <a href="/childhood-home" rel="next">[ 01 ] Home is a place &rarr;</a>
   </div>
 
   <div class="gap" aria-hidden="true"></div>
@@ -119,8 +127,9 @@
   </div>
 
   <footer class="end">
-    <a href="/">&larr; back to the house</a><br>
-    last update 11.2026
+    <a href="/"><span lang="en">&larr; back to the house</span><span lang="fr">&larr; retour à la maison</span></a><br>
+    <span lang="en">last update</span><span lang="fr">dernière mise à jour</span> 11.2026<br>
+    <button type="button" class="langbtn" onclick="setLang(!document.documentElement.classList.contains('fr'))"><span lang="en">français</span><span lang="fr">english</span></button>
   </footer>
 
 </div>

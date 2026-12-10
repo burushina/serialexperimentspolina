@@ -102,7 +102,15 @@
   .vbar .time { color:var(--dim); }
 
   html { overscroll-behavior: none; }
+  .langbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+  .langbtn:hover { background:#fff; color:#000; text-decoration:none; }
 </style>
+<script>
+(function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
+window.L=function(e,f){return d.classList.contains('fr')?f:e;};
+window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{localStorage.setItem('lang',fr?'fr':'en');}catch(e){}document.dispatchEvent(new Event('langchange'));};})();
+</script>
+<style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -114,24 +122,24 @@
 
   <div class="gap" aria-hidden="true"></div>
 
-  <h1>home is where you are</h1>
+  <h1>Home is where you are</h1>
 
   <div class="lead">
-    <p>The game is about temporary housing as an experience of my generation, and about how a virtual version can give a place its past back.</p>
-    <p>In the game, you explore the mill as it once was, reconstructed from the archives, with its vanished wheel, the old riverbed and its vanished plants, but you still have the feeling of living in a rental.</p>
-    <p>Among the archives: the 1868 plan of the Crouy mill and lock, and the last recorded sightings, in 1897–1898, of cotton grass, marsh grass-of-Parnassus and early marsh-orchid.</p>
-    <p>Short exploration game, duration: 10–15 min</p>
-    <p><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">[ play in browser ]</a></p>
+    <p><span lang="en">The game is about temporary housing as an experience of my generation, and about how a virtual version can give a place its past back.</span><span lang="fr">Le jeu parle du logement temporaire comme expérience de ma génération, et de la façon dont une version virtuelle peut rendre son passé à un lieu.</span></p>
+    <p><span lang="en">In the game, you explore the mill as it once was, reconstructed from the archives, with its vanished wheel, the old riverbed and its vanished plants, but you still have the feeling of living in a rental.</span><span lang="fr">Dans le jeu, on explore le moulin tel qu’il était autrefois, reconstitué à partir des archives, avec sa roue disparue, l’ancien lit de la rivière et ses plantes disparues, mais on y a toujours la sensation de vivre en location.</span></p>
+    <p><span lang="en">Among the archives: the 1868 plan of the Crouy mill and lock, and the last recorded sightings, in 1897–1898, of cotton grass, marsh grass-of-Parnassus and early marsh-orchid.</span><span lang="fr">Parmi les archives : le plan de 1868 du moulin et de l’écluse de Crouy, et les dernières observations, en 1897–1898, de la linaigrette, de la parnassie des marais et de l’orchis incarnat.</span></p>
+    <p><span lang="en">Short exploration game, duration: 10–15 min</span><span lang="fr">Jeu d’exploration court, durée : 10–15 min</span></p>
+    <p><span lang="en"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">[ play in browser ]</a></span><span lang="fr"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">[ jouer dans le navigateur ]</a></span></p>
   </div>
   <section class="vid">
     <div class="vframe" id="vframe">
       <video id="vid" src="images/Mill_trailer_v2.mp4" poster="images/Mill_trailer_cover.jpg" preload="metadata" playsinline></video>
-      <button type="button" class="vplay" id="vplay">[ watch trailer ]</button>
+      <button type="button" class="vplay" id="vplay"><span lang="en">[ watch trailer ]</span><span lang="fr">[ voir la bande-annonce ]</span></button>
     </div>
     <div class="vbar" aria-label="video controls">
       <span class="track" id="vtrack" aria-hidden="true"></span>
       <span class="time" id="vtime">0:00</span>
-      <button type="button" id="vmute">[ mute ]</button>
+      <button type="button" id="vmute"><span lang="en">[ mute ]</span><span lang="fr">[ couper le son ]</span></button>
     </div>
   </section>
   <section class="figs">
@@ -146,7 +154,7 @@
     </figure>
     <figure>
       <div class="frame is-empty" data-src="images/Mill_flower_cards.gif" data-alt="artist residency, holographic cards of the three flowers no one has recorded here since 1897"></div>
-      <figcaption>flower photos on the cards: <a href="https://commons.wikimedia.org/wiki/File:Common_cottongrass_in_a_cliff_crevice_2.jpg" target="_blank" rel="noopener">W.carter</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Parnassia_palustris_(flowers).jpg" target="_blank" rel="noopener">Hans Hillewaert</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Dactylorhiza_incarnata_-_kahkjaspunane_s%C3%B5rmk%C3%A4pp_Pakri.jpg" target="_blank" rel="noopener">Ivar Leidus</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), via Wikimedia Commons. The cards are shared under CC BY-SA 3.0.</figcaption>
+      <figcaption><span lang="en">flower photos on the cards:</span><span lang="fr">photos des fleurs sur les cartes :</span> <a href="https://commons.wikimedia.org/wiki/File:Common_cottongrass_in_a_cliff_crevice_2.jpg" target="_blank" rel="noopener">W.carter</a> (CC0), <a href="https://commons.wikimedia.org/wiki/File:Parnassia_palustris_(flowers).jpg" target="_blank" rel="noopener">Hans Hillewaert</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Dactylorhiza_incarnata_-_kahkjaspunane_s%C3%B5rmk%C3%A4pp_Pakri.jpg" target="_blank" rel="noopener">Ivar Leidus</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), via Wikimedia Commons. The cards are shared under CC BY-SA 3.0.</figcaption>
     </figure>
     <figure>
       <div class="frame is-empty" data-src="images/Mill_new_04.jpg" data-alt="artist residency"></div>
@@ -159,8 +167,8 @@
     </figure>
   </section>
   <div class="pn">
-    <a href="/childhood-home" rel="prev">&larr; [ 01 ] home is a place</a>
-    <a href="/village-church" rel="next">[ 03 ] home is where you return &rarr;</a>
+    <a href="/childhood-home" rel="prev">&larr; [ 01 ] Home is a place</a>
+    <a href="/village-church" rel="next">[ 03 ] Home is where you return &rarr;</a>
   </div>
 
   <div class="gap" aria-hidden="true"></div>
@@ -170,8 +178,9 @@
   </div>
 
   <footer class="end">
-    <a href="/">&larr; back to the house</a><br>
-    last update 11.2026
+    <a href="/"><span lang="en">&larr; back to the house</span><span lang="fr">&larr; retour à la maison</span></a><br>
+    <span lang="en">last update</span><span lang="fr">dernière mise à jour</span> 11.2026<br>
+    <button type="button" class="langbtn" onclick="setLang(!document.documentElement.classList.contains('fr'))"><span lang="en">français</span><span lang="fr">english</span></button>
   </footer>
 
 </div>
@@ -247,8 +256,8 @@
     track.textContent = '#'.repeat(k) + '\u00B7'.repeat(n - k);
     time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
     f.classList.toggle('playing', !v.paused && !loading);
-    if (!loading) bPlay.textContent = '[ watch trailer ]';
-    bMute.textContent = v.muted ? '[ unmute ]' : '[ mute ]';
+    if (!loading) bPlay.textContent = L('[ watch trailer ]', '[ voir la bande-annonce ]');
+    bMute.textContent = v.muted ? L('[ unmute ]', '[ activer le son ]') : L('[ mute ]', '[ couper le son ]');
   }
   // while the video is buffering, [ play ] grows dots: [ play. ] [ play.. ] [ play... ]
   let loading = false, dots = 0, dotTimer = null;
@@ -256,7 +265,7 @@
     loading = on; clearInterval(dotTimer);
     if (on) {
       dots = 0;
-      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ watch trailer' + '.'.repeat(dots) + ' ]'; };
+      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ ' + L('watch trailer', 'voir la bande-annonce') + '.'.repeat(dots) + ' ]'; };
       tickDots(); dotTimer = setInterval(tickDots, 400);
     }
     draw();
@@ -272,6 +281,7 @@
   f.addEventListener('click', toggle); // the [ play ] text sits inside the frame
   const cover = new Image(); cover.onload = () => f.classList.add('ready'); cover.src = v.poster;
   bMute.addEventListener('click', () => { v.muted = !v.muted; draw(); });
+  document.addEventListener('langchange', draw);
   track.addEventListener('click', e => {
     if (!v.duration) return;
     const r = track.getBoundingClientRect();

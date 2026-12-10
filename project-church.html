@@ -42,7 +42,7 @@
 
   .gap { height:24px; }
 
-  h1 { font-size:16px; font-weight:500; margin:26px 0 2px; }
+  h1 { font-size:16px; font-weight:500; margin:26px 0 1em; }
 
   .lead { margin:0 0 30px; }
   .lead p { margin:0 0 1em; }
@@ -105,7 +105,15 @@
     .frame.is-empty { aspect-ratio:4/3; }
   }
   html { overscroll-behavior: none; }
+  .langbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
+  .langbtn:hover { background:#fff; color:#000; text-decoration:none; }
 </style>
+<script>
+(function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
+window.L=function(e,f){return d.classList.contains('fr')?f:e;};
+window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{localStorage.setItem('lang',fr?'fr':'en');}catch(e){}document.dispatchEvent(new Event('langchange'));};})();
+</script>
+<style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -117,24 +125,24 @@
 
   <div class="gap" aria-hidden="true"></div>
 
-  <h1>home is where you return</h1>
+  <h1>Home is where you return</h1>
 
   <div class="lead">
-    <p>A 13th-century church, Saint-Cyr-et-Sainte-Julitte, where, with the Beau Geste association (then Le Club), we once organised a concert. Almost no photos or videos remained of that evening, so I made an animated film from the scans of the church and the concert recordings.</p>
-    <p>With the same materials, I also created a game-dialogue with the place, which can only be played while standing inside the real church.</p>
-    <p>Exploration game, played on site, duration: 10–15 min</p>
+    <p><span lang="en">A 13th-century church, Saint-Cyr-et-Sainte-Julitte, where, with the Beau Geste association (then Le Club), we once organised a concert. Almost no photos or videos remained of that evening, so I made an animated film from the scans of the church and the concert recordings.</span><span lang="fr">Une église du XIII<sup>e</sup> siècle, Saint-Cyr-et-Sainte-Julitte, où, avec l’association Beau Geste (alors Le Club), nous avons un jour organisé un concert. De cette soirée, il ne restait presque ni photos ni vidéos, alors j’en ai fait un film d’animation, à partir des scans de l’église et des enregistrements du concert.</span></p>
+    <p><span lang="en">With the same materials, I also created a game-dialogue with the place, which can only be played while standing inside the real church.</span><span lang="fr">Avec ces mêmes matériaux, j’ai aussi créé un jeu-dialogue avec le lieu, auquel on ne peut jouer qu’en se tenant à l’intérieur de la vraie église.</span></p>
+    <p><span lang="en">Exploration game, played on site, duration: 10–15 min</span><span lang="fr">Jeu d’exploration, joué sur place, durée : 10–15 min</span></p>
   </div>
   <!-- VIDEO TEMPORARILY HIDDEN: to bring it back, delete the word "hidden" below and set preload="metadata" on the <video> -->
   <section class="vid" hidden>
     <div class="vframe" id="vframe">
       <!-- put the file at images/church_video.mp4 -->
       <video id="vid" src="images/church_video.mp4" poster="images/church_cover.jpg" preload="none" playsinline></video>
-      <button type="button" class="vplay" id="vplay">[ play ]</button>
+      <button type="button" class="vplay" id="vplay"><span lang="en">[ play ]</span><span lang="fr">[ lecture ]</span></button>
     </div>
     <div class="vbar" aria-label="video controls">
       <span class="track" id="vtrack" aria-hidden="true"></span>
       <span class="time" id="vtime">0:00</span>
-      <button type="button" id="vmute">[ mute ]</button>
+      <button type="button" id="vmute"><span lang="en">[ mute ]</span><span lang="fr">[ couper le son ]</span></button>
     </div>
   </section>
   <section class="figs">
@@ -155,8 +163,8 @@
     </figure>
   </section>
   <div class="pn">
-    <a href="/artist-residency" rel="prev">&larr; [ 02 ] home is where you are</a>
-    <a href="/dollhouse" rel="next">[ 04 ] home is a feeling &rarr;</a>
+    <a href="/artist-residency" rel="prev">&larr; [ 02 ] Home is where you are</a>
+    <a href="/dollhouse" rel="next">[ 04 ] Home is a feeling &rarr;</a>
   </div>
 
   <div class="gap" aria-hidden="true"></div>
@@ -166,8 +174,9 @@
   </div>
 
   <footer class="end">
-    <a href="/">&larr; back to the house</a><br>
-    last update 11.2026
+    <a href="/"><span lang="en">&larr; back to the house</span><span lang="fr">&larr; retour à la maison</span></a><br>
+    <span lang="en">last update</span><span lang="fr">dernière mise à jour</span> 11.2026<br>
+    <button type="button" class="langbtn" onclick="setLang(!document.documentElement.classList.contains('fr'))"><span lang="en">français</span><span lang="fr">english</span></button>
   </footer>
 
 </div>
@@ -243,8 +252,8 @@
     track.textContent = '#'.repeat(k) + '\u00B7'.repeat(n - k);
     time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
     f.classList.toggle('playing', !v.paused && !loading);
-    if (!loading) bPlay.textContent = '[ play ]';
-    bMute.textContent = v.muted ? '[ unmute ]' : '[ mute ]';
+    if (!loading) bPlay.textContent = L('[ play ]', '[ lecture ]');
+    bMute.textContent = v.muted ? L('[ unmute ]', '[ activer le son ]') : L('[ mute ]', '[ couper le son ]');
   }
   // while the video is buffering, [ play ] grows dots: [ play. ] [ play.. ] [ play... ]
   let loading = false, dots = 0, dotTimer = null;
@@ -252,7 +261,7 @@
     loading = on; clearInterval(dotTimer);
     if (on) {
       dots = 0;
-      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ play' + '.'.repeat(dots) + ' ]'; };
+      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ ' + L('play', 'lecture') + '.'.repeat(dots) + ' ]'; };
       tickDots(); dotTimer = setInterval(tickDots, 400);
     }
     draw();
@@ -268,6 +277,7 @@
   f.addEventListener('click', toggle); // the [ play ] text sits inside the frame
   const cover = new Image(); cover.onload = () => f.classList.add('ready'); cover.src = v.poster;
   bMute.addEventListener('click', () => { v.muted = !v.muted; draw(); });
+  document.addEventListener('langchange', draw);
   track.addEventListener('click', e => {
     if (!v.duration) return;
     const r = track.getBoundingClientRect();
