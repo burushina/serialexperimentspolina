@@ -254,6 +254,7 @@
     background: var(--void); padding: 10px 18px;
     pointer-events: none;
   }
+  #readout .rt { white-space: pre-line; }
   #readout .re, #readout .rt { font-size: 16px; line-height: 1.4; letter-spacing: 0.04em; min-height: 1.4em; }
   #readout .rd { font-size: 16px; line-height: 1.5; margin-top: 8px; min-height: 1.5em; }
   #readout .rh {
@@ -272,6 +273,7 @@
     #brand { font-size: 13px; }
     #readout { width: calc(100vw - 24px); padding: 10px 8px; }
     #readout .re, #readout .rt { font-size: 13px; }
+    #readout .rt { font-size: min(13px, 3.3vw); } /* tagline line 1 stays on one line on narrow phones */
     #readout .rd { font-size: 13px; }
   }
 </style>
@@ -688,7 +690,7 @@
     }
     return null;
   }
-  const TAGLINE = 'games from texture scans, sound recordings and archives';
+  const TAGLINE = 'games made from texture scans, sound recordings\nand archives';
   const rh = readout.querySelector('.rh');
   rh.textContent = '\u21B3 tap again or tap here to open';
   function setActive(id) {
