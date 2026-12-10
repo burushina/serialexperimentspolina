@@ -8,16 +8,15 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/ibm-vga-8x16.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/fonts/vga.css">
 <style>
   :root { --ink: #ffffff; --void: #000000; }
   * { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0; height: 100%;
     background: var(--void); color: var(--ink);
-    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-family: 'IBM VGA', 'Courier New', monospace;
     overflow: hidden;
   }
   canvas#stage {
@@ -121,19 +120,19 @@
 
   function measure() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    fontPx = pickFont();
+    fontPx = Math.round(pickFont() * 1.2); // VGA glyphs are 0.5em wide: scale up to keep the same grid
     // measure one glyph in the target font
-    ctx.font = fontPx + "px 'IBM Plex Mono', 'Courier New', monospace";
+    ctx.font = fontPx + "px 'IBM VGA', 'Courier New', monospace";
     const m = ctx.measureText('M');
     cellW = Math.max(1, m.width);
-    cellH = Math.round(fontPx * 1.32);
+    cellH = Math.round(fontPx * 1.1);
     nCols = Math.floor(window.innerWidth / cellW);
     nRows = Math.floor(window.innerHeight / cellH);
 
     stage.width = Math.floor(window.innerWidth * dpr);
     stage.height = Math.floor(window.innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = fontPx + "px 'IBM Plex Mono', 'Courier New', monospace";
+    ctx.font = fontPx + "px 'IBM VGA', 'Courier New', monospace";
     ctx.textBaseline = 'top';
   }
 
@@ -275,7 +274,7 @@
     scatter(glyphs, tick * 0.08);
 
     ctx.fillStyle = '#fff';
-    ctx.font = fontPx + "px 'IBM Plex Mono', 'Courier New', monospace";
+    ctx.font = fontPx + "px 'IBM VGA', 'Courier New', monospace";
     ctx.textBaseline = 'top';
     glyphs.forEach((ch, key) => {
       const [c, r] = key.split(',');
@@ -367,7 +366,7 @@
 
   // re-measure once the web font is ready (canvas needs the real glyph metrics)
   if (document.fonts && document.fonts.ready) {
-    document.fonts.load("16px 'IBM Plex Mono'").then(() => {
+    document.fonts.load("16px 'IBM VGA'").then(() => {
       document.fonts.ready.then(() => { measure(); });
     });
   }

@@ -20,14 +20,13 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","url":"https://www.serialexperimentspolina.com/about","mainEntity":{"@id":"https://www.serialexperimentspolina.com/#polina","@type":"Person","name":"Polina Burushina"}}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/ibm-vga-8x16.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/fonts/vga.css">
 <style>
   :root { --ink:#fff; --void:#000; --dim:rgba(255,255,255,.55); --line:rgba(255,255,255,.3); }
   * { box-sizing:border-box; }
   html,body { margin:0; padding:0; background:var(--void); color:var(--ink);
-    font:13px/1.7 'IBM Plex Mono','Courier New',monospace; }
+    font:16px/1.6 'IBM VGA','Courier New',monospace; }
   ::selection { background:#fff; color:#000; }
   a { color:var(--ink); text-decoration:underline; }
   a:hover { background:#fff; color:#000; text-decoration:none; }
@@ -36,7 +35,7 @@
   .wrap { max-width:620px; margin:0 auto; padding:20px 18px 28px; }
 
   header { text-align:center; margin-bottom:10px; }
-  header .site { font-size:15px; }
+  header .site { font-size:16px; }
   header .site a { text-decoration:none; }
   header .site a:hover { background:#fff; color:#000; }
 
@@ -46,11 +45,11 @@
 
   .div { text-align:center; color:var(--dim); margin:22px 0; letter-spacing:.2em; user-select:none; }
 
-  h1 { font-size:15px; font-weight:500; margin:26px 0 2px; }
+  h1 { font-size:16px; font-weight:500; margin:26px 0 2px; }
 
   .lead { margin:0 0 30px; }
-  .cv h2, .contact h2 { font-size:15px; font-weight:500; margin:26px 0 12px; }
-  .cv h3 { font-size:15px; font-weight:500; margin:26px 0 8px; color:var(--dim); }
+  .cv h2, .contact h2 { font-size:16px; font-weight:500; margin:26px 0 12px; }
+  .cv h3 { font-size:16px; font-weight:500; margin:26px 0 8px; color:var(--dim); }
   .cv ul { list-style:none; margin:0; padding:0; }
   .cv li { margin:0 0 .7em; }
   .cv .y { color:var(--dim); margin-right:.6em; }
@@ -72,7 +71,7 @@
   }
   .frame.is-empty img { position:absolute; inset:0; height:100%; object-fit:cover; }
   .frame pre { margin:0; position:absolute; inset:0; padding:3px 5px;
-    font:10px/1.35 'IBM Plex Mono','Courier New',monospace; color:rgba(255,255,255,.35);
+    font:10px/1.35 'IBM VGA','Courier New',monospace; color:rgba(255,255,255,.35);
     overflow:hidden; user-select:none; pointer-events:none; }
   .frame .tag { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
     font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim);
