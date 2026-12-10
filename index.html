@@ -287,11 +287,10 @@
   <a href="/about">[ 00 ] about Polina Burushina, artist</a>
 </nav>
 
-<div id="brand" class="overlay">serial experiments polina</div>
 
 
 <div id="readout">
-  <div class="re">experiment #1: home</div>
+  <div class="re" hidden></div>
   <div class="rt">&nbsp;</div>
   <div class="rd">&nbsp;</div>
   <div class="rh">&nbsp;</div>
@@ -689,7 +688,7 @@
     }
     return null;
   }
-  const TAGLINE = 'four games built from real places';
+  const TAGLINE = 'games from texture scans, sound recordings and archives';
   const rh = readout.querySelector('.rh');
   rh.textContent = '\u21B3 tap again or tap here to open';
   function setActive(id) {
