@@ -131,9 +131,10 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     <p><span lang="en">Short exploration game, duration: 10–15 min</span><span lang="fr">Jeu d’exploration court, durée : 10–15 min</span></p>
     <p><span lang="en"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">[ play in browser ]</a></span><span lang="fr"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">[ jouer dans le navigateur ]</a></span></p>
   </div>
-  <section class="vid">
+  <!-- VIDEO TEMPORARILY HIDDEN: to bring it back, delete the word "hidden" below and set preload="metadata" on the <video> -->
+  <section class="vid" hidden>
     <div class="vframe" id="vframe">
-      <video id="vid" src="images/Mill_trailer_v2.mp4" poster="images/Mill_trailer_cover.jpg" preload="metadata" playsinline></video>
+      <video id="vid" src="images/Mill_trailer_v2.mp4" poster="images/Mill_trailer_cover.jpg" preload="none" playsinline></video>
       <button type="button" class="vplay" id="vplay"><span lang="en">[ watch trailer ]</span><span lang="fr">[ voir la bande-annonce ]</span></button>
     </div>
     <div class="vbar" aria-label="video controls">
