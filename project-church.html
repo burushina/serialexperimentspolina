@@ -156,7 +156,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 
   <header>
     <div class="site"><a href="/">serial experiments polina</a></div>
-  <nav class="top"><a href="/about">[ 00 ]</a> <a href="/childhood-home">[ 01 ]</a> <a href="/artist-residency">[ 02 ]</a> <span class="here">[ 03 ]</span> <a href="/dollhouse">[ 04 ]</a></nav>
+  <nav class="top"><a href="/about">00</a>&nbsp;&nbsp;<a href="/childhood-home">01</a>&nbsp;&nbsp;<a href="/artist-residency">02</a>&nbsp;&nbsp;<span class="here">03</span>&nbsp;&nbsp;<a href="/dollhouse">04</a></nav>
   </header>
 
   <div class="gap" aria-hidden="true"></div>
@@ -175,12 +175,12 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     <div class="vframe" id="vframe">
       <!-- put the file at images/church_video.mp4 -->
       <video id="vid" src="images/church_video.mp4" poster="images/church_cover.jpg" preload="none" playsinline></video>
-      <button type="button" class="vplay" id="vplay"><span lang="en">[ play ]</span><span lang="fr">[ lecture ]</span></button>
+      <button type="button" class="vplay" id="vplay"><span lang="en">play</span><span lang="fr">lecture</span></button>
     </div>
     <div class="vbar" aria-label="video controls">
       <span class="track" id="vtrack" aria-hidden="true"></span>
       <span class="time" id="vtime">0:00</span>
-      <button type="button" id="vmute"><span lang="en">[ mute ]</span><span lang="fr">[ couper le son ]</span></button>
+      <button type="button" id="vmute"><span lang="en">mute</span><span lang="fr">couper le son</span></button>
     </div>
   </section>
   <section class="figs">
@@ -201,8 +201,8 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     </figure>
   </section>
   <div class="pn">
-    <a href="/artist-residency" rel="prev">&larr; [ 02 ] Home is where you are</a>
-    <a href="/dollhouse" rel="next">[ 04 ] Home is a feeling &rarr;</a>
+    <a href="/artist-residency" rel="prev">&larr; 02 Home is where you are</a>
+    <a href="/dollhouse" rel="next">04 Home is a feeling &rarr;</a>
   </div>
 
   <div class="gap" aria-hidden="true"></div>
@@ -274,7 +274,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 </script>
 <script>
 /* minimal text-only player for the 9:16 church video.
-   click the video or [ play ] to start with sound; click the dotted
+   click the video or play to start with sound; click the dotted
    track to jump. if the file is missing, the dashed frame just stays. */
 (() => {
   const v = document.getElementById('vid'), f = document.getElementById('vframe');
@@ -290,16 +290,16 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     track.textContent = '#'.repeat(k) + '\u00B7'.repeat(n - k);
     time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
     f.classList.toggle('playing', !v.paused && !loading);
-    if (!loading) bPlay.textContent = L('[ play ]', '[ lecture ]');
-    bMute.textContent = v.muted ? L('[ unmute ]', '[ activer le son ]') : L('[ mute ]', '[ couper le son ]');
+    if (!loading) bPlay.textContent = L('play', 'lecture');
+    bMute.textContent = v.muted ? L('unmute', 'activer le son') : L('mute', 'couper le son');
   }
-  // while the video is buffering, [ play ] grows dots: [ play. ] [ play.. ] [ play... ]
+  // while the video is buffering, play grows dots: play. play.. play...
   let loading = false, dots = 0, dotTimer = null;
   function setLoading(on) {
     loading = on; clearInterval(dotTimer);
     if (on) {
       dots = 0;
-      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ ' + L('play', 'lecture') + '.'.repeat(dots) + ' ]'; };
+      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = L('play', 'lecture') + '.'.repeat(dots); };
       tickDots(); dotTimer = setInterval(tickDots, 400);
     }
     draw();
@@ -312,7 +312,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
   v.addEventListener('playing', () => setLoading(false));
   v.addEventListener('pause', () => setLoading(false));
   v.addEventListener('error', () => setLoading(false));
-  f.addEventListener('click', toggle); // the [ play ] text sits inside the frame
+  f.addEventListener('click', toggle); // the play text sits inside the frame
   const cover = new Image(); cover.onload = () => f.classList.add('ready'); cover.src = v.poster;
   bMute.addEventListener('click', () => { v.muted = !v.muted; draw(); });
   document.addEventListener('langchange', draw);

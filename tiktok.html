@@ -235,10 +235,10 @@
     const wL = left + Math.floor(span * 0.25);
     const wR = left + Math.floor(span * 0.75);
     // numbering bottom-up: lower row 01,02 / upper row 03,04
-    api.label('03', wL - 3, Math.floor((inTop + fl1) / 2), '[ 03 ]');
-    api.label('04', wR - 3, Math.floor((inTop + fl1) / 2), '[ 04 ]');
-    api.label('01', wL - 3, Math.floor((fl1 + fl2) / 2), '[ 01 ]');
-    api.label('02', wR - 3, Math.floor((fl1 + fl2) / 2), '[ 02 ]');
+    api.label('03', wL - 3, Math.floor((inTop + fl1) / 2), '03');
+    api.label('04', wR - 3, Math.floor((inTop + fl1) / 2), '04');
+    api.label('01', wL - 3, Math.floor((fl1 + fl2) / 2), '01');
+    api.label('02', wR - 3, Math.floor((fl1 + fl2) / 2), '02');
 
     const dBot = base, dTop = dBot - 4;
     api.text(mid - 3, dTop,     '+----+');
@@ -331,7 +331,7 @@
     const p = PLACES[id]; if (!p) return;
     activeId = id;
     if (id === '00') {
-      rt.textContent = '[ 00 ] about →';
+      rt.textContent = '00 about →';
     } else {
       rt.textContent = '[' + id + '] ' + p.label;
     }

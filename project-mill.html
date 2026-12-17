@@ -156,7 +156,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 
   <header>
     <div class="site"><a href="/">serial experiments polina</a></div>
-  <nav class="top"><a href="/about">[ 00 ]</a> <a href="/childhood-home">[ 01 ]</a> <span class="here">[ 02 ]</span> <a href="/village-church">[ 03 ]</a> <a href="/dollhouse">[ 04 ]</a></nav>
+  <nav class="top"><a href="/about">00</a>&nbsp;&nbsp;<a href="/childhood-home">01</a>&nbsp;&nbsp;<span class="here">02</span>&nbsp;&nbsp;<a href="/village-church">03</a>&nbsp;&nbsp;<a href="/dollhouse">04</a></nav>
   </header>
 
   <div class="gap" aria-hidden="true"></div>
@@ -169,19 +169,19 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     <p><span lang="en">In the game, you explore the mill as it once was, reconstructed from the archives, with its vanished wheel, the old riverbed and its vanished plants, but you still have the feeling of living in a rental.</span><span lang="fr">Dans le jeu, on explore le moulin tel qu’il était autrefois, reconstitué à partir des archives, avec sa roue disparue, l’ancien lit de la rivière et ses plantes disparues, mais on y a toujours la sensation de vivre en location.</span></p>
     <p><span lang="en">Among the archives: the 1868 plan of the Crouy mill and lock, and the last recorded sightings, in 1897–1898, of cotton grass, marsh grass-of-Parnassus and early marsh-orchid.</span><span lang="fr">Parmi les archives : le plan de 1868 du moulin et de l’écluse de Crouy, et les dernières observations, en 1897–1898, de la linaigrette, de la parnassie des marais et de l’orchis incarnat.</span></p>
     <p><span lang="en">Short exploration game, duration: 10–15 min</span><span lang="fr">Jeu d’exploration court, durée : 10–15 min</span></p>
-    <p class="play"><span lang="en"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">[ play in browser ]</a></span><span lang="fr"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">[ jouer dans le navigateur ]</a></span></p>
+    <p class="play"><span lang="en"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">play in browser</a></span><span lang="fr"><a href="https://serialexperimentspolina.itch.io/the-mill?secret=ItmrBPEIA9NsnNqU4L7VQjzDTYo" target="_blank" rel="noopener">jouer dans le navigateur</a></span></p>
   </div>
   </div>
   <!-- VIDEO TEMPORARILY HIDDEN: to bring it back, delete the word "hidden" below and set preload="metadata" on the <video> -->
   <section class="vid" hidden>
     <div class="vframe" id="vframe">
       <video id="vid" src="images/Mill_trailer_v2.mp4" poster="images/Mill_trailer_cover.jpg" preload="none" playsinline></video>
-      <button type="button" class="vplay" id="vplay"><span lang="en">[ watch trailer ]</span><span lang="fr">[ voir la bande-annonce ]</span></button>
+      <button type="button" class="vplay" id="vplay"><span lang="en">watch trailer</span><span lang="fr">voir la bande-annonce</span></button>
     </div>
     <div class="vbar" aria-label="video controls">
       <span class="track" id="vtrack" aria-hidden="true"></span>
       <span class="time" id="vtime">0:00</span>
-      <button type="button" id="vmute"><span lang="en">[ mute ]</span><span lang="fr">[ couper le son ]</span></button>
+      <button type="button" id="vmute"><span lang="en">mute</span><span lang="fr">couper le son</span></button>
     </div>
   </section>
   <section class="figs">
@@ -209,8 +209,8 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     </figure>
   </section>
   <div class="pn">
-    <a href="/childhood-home" rel="prev">&larr; [ 01 ] Home is a place</a>
-    <a href="/village-church" rel="next">[ 03 ] Home is where you return &rarr;</a>
+    <a href="/childhood-home" rel="prev">&larr; 01 Home is a place</a>
+    <a href="/village-church" rel="next">03 Home is where you return &rarr;</a>
   </div>
 
   <div class="gap" aria-hidden="true"></div>
@@ -282,7 +282,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 </script>
 <script>
 /* minimal text-only player for the 9:16 childhood home video.
-   click the video or [ play ] to start with sound; click the dotted
+   click the video or play to start with sound; click the dotted
    track to jump. if the file is missing, the dashed frame just stays. */
 (() => {
   const v = document.getElementById('vid'), f = document.getElementById('vframe');
@@ -298,16 +298,16 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     track.textContent = '#'.repeat(k) + '\u00B7'.repeat(n - k);
     time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
     f.classList.toggle('playing', !v.paused && !loading);
-    if (!loading) bPlay.textContent = L('[ watch trailer ]', '[ voir la bande-annonce ]');
-    bMute.textContent = v.muted ? L('[ unmute ]', '[ activer le son ]') : L('[ mute ]', '[ couper le son ]');
+    if (!loading) bPlay.textContent = L('watch trailer', 'voir la bande-annonce');
+    bMute.textContent = v.muted ? L('unmute', 'activer le son') : L('mute', 'couper le son');
   }
-  // while the video is buffering, [ play ] grows dots: [ play. ] [ play.. ] [ play... ]
+  // while the video is buffering, play grows dots: play. play.. play...
   let loading = false, dots = 0, dotTimer = null;
   function setLoading(on) {
     loading = on; clearInterval(dotTimer);
     if (on) {
       dots = 0;
-      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = '[ ' + L('watch trailer', 'voir la bande-annonce') + '.'.repeat(dots) + ' ]'; };
+      const tickDots = () => { dots = dots % 3 + 1; bPlay.textContent = L('watch trailer', 'voir la bande-annonce') + '.'.repeat(dots); };
       tickDots(); dotTimer = setInterval(tickDots, 400);
     }
     draw();
@@ -320,7 +320,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
   v.addEventListener('playing', () => setLoading(false));
   v.addEventListener('pause', () => setLoading(false));
   v.addEventListener('error', () => setLoading(false));
-  f.addEventListener('click', toggle); // the [ play ] text sits inside the frame
+  f.addEventListener('click', toggle); // the play text sits inside the frame
   const cover = new Image(); cover.onload = () => f.classList.add('ready'); cover.src = v.poster;
   bMute.addEventListener('click', () => { v.muted = !v.muted; draw(); });
   document.addEventListener('langchange', draw);

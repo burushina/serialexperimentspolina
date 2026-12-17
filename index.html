@@ -304,11 +304,11 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 <div id="strip"><span class="msg"></span><button type="button" class="langbtn" aria-label="language"><span lang="en">FR</span><span lang="fr">EN</span></button></div>
 <canvas id="stage"></canvas>
 <nav class="sr-only" aria-label="rooms">
-  <a href="/childhood-home">[ 01 ] home is a place</a>
-  <a href="/artist-residency">[ 02 ] home is where you are</a>
-  <a href="/village-church">[ 03 ] home is where you return</a>
-  <a href="/dollhouse">[ 04 ] home is a feeling</a>
-  <a href="/about">[ 00 ] about Polina Burushina, artist</a>
+  <a href="/childhood-home">01 home is a place</a>
+  <a href="/artist-residency">02 home is where you are</a>
+  <a href="/village-church">03 home is where you return</a>
+  <a href="/dollhouse">04 home is a feeling</a>
+  <a href="/about">00 about Polina Burushina, artist</a>
 </nav>
 
 
@@ -583,7 +583,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
   window.__vids = vids; // for the ?debug overlay
 
   // ---- glitch scheduler ----
-  // each window: 'video' (normal) -> 'glitch' (torn frame) -> maybe 'label' ([ 03 ] shows
+  // each window: 'video' (normal) -> 'glitch' (torn frame) -> maybe 'label' (03 shows
   // through for a moment) -> 'glitch' -> 'video'. one window at a time, at random.
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const state = {};
@@ -647,7 +647,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
     return (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2;
   }
   function drawLabel(id, r, inverse) {
-    const txt = '[ ' + id + ' ]', tw = ctx.measureText(txt).width;
+    const txt = id, tw = ctx.measureText(txt).width;
     const tx = Math.round(r.x + r.w / 2 - tw / 2), ty = Math.round(r.y + r.h / 2 - cellH / 2);
     const textY = Math.round(r.y + r.h / 2 - inkMid(txt));   // glyphs centred on the window
     if (inverse) {
@@ -753,7 +753,7 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
   function show(id) {
     const p = PLACES[id]; if (!p) return;
     setActive(id);
-    rt.textContent = id === '00' ? '[ 00 ] ' + L('about', '\u00e0 propos') + ' \u2192' : '[ ' + id + ' ] ' + p.label + ' \u2192';
+    rt.textContent = id === '00' ? '00 ' + L('about', '\u00e0 propos') + ' \u2192' : id + ' ' + p.label + ' \u2192';
     rd.innerHTML = '&nbsp;'; // no descriptions on hover: just the number and the name
     readout.classList.add('sel');
     if (coarse) document.body.classList.add('hot'); // touch only: second tap opens
