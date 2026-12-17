@@ -80,6 +80,37 @@
   html { overscroll-behavior: none; }
   .langbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
   .langbtn:hover { background:#fff; color:#000; text-decoration:none; }
+
+  /* desktop: pinned side rails + pinned project text, staggered images on a 12-column grid */
+  .rail-l, .rail-r { display:none; }
+  @media (min-width:1000px) {
+    header, .wrap > .gap:first-of-type { display:none; }
+    .rail-l, .rail-r { position:fixed; top:0; bottom:0; width:96px; z-index:3;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .rail-l { left:0; text-decoration:none; font-size:13px; line-height:15px; }
+    .rail-l i { font-style:normal; }
+    .rail-l:hover { background:none; color:#fff; }
+    .rail-r { right:0; gap:6px; font-size:13px; }
+    .rail-r a { text-decoration:none; }
+    .rail-r .here { background:#fff; color:#000; padding:0 3px; }
+    .rail-r .sp { margin-top:18px; }
+    .rail-r .langbtn { text-decoration:none; }
+    .wrap { max-width:1248px; padding:0 112px 28px; display:grid;
+      grid-template-columns:repeat(12,1fr); column-gap:24px; }
+    .wrap > * { grid-column:1 / -1; }
+    .intro { grid-column:1 / span 3; grid-row:1; position:sticky; top:0; align-self:start;
+      padding-top:96px; z-index:2; }
+    .intro h1 { text-align:left; margin:0 0 4px; font-size:14px; }
+    .intro .lead { font-size:13px; line-height:22px; margin:0; }
+    .intro .lead p { margin:0 0 22px; }
+    .intro .play { text-align:left; }
+    .figs { grid-row:1; display:grid; grid-template-columns:repeat(12,1fr);
+      column-gap:24px; row-gap:120px; padding:96px 0 200px; margin:0; }
+    .figs figure:nth-child(1) { grid-column:5 / span 8; grid-row:1; }
+    .figs figure:nth-child(2) { grid-column:8 / span 5; grid-row:2; }
+    .figs figure:nth-child(3) { grid-column:5 / span 5; grid-row:3; }
+    .pn, .sticker { display:none !important; }
+  }
 </style>
 <script>
 (function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
@@ -89,6 +120,8 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 <style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
+<a class="rail-l" href="/" aria-label="serial experiments polina"><i>s</i><i>e</i><i>r</i><i>i</i><i>a</i><i>l</i><i>&nbsp;</i><i>e</i><i>x</i><i>p</i><i>e</i><i>r</i><i>i</i><i>m</i><i>e</i><i>n</i><i>t</i><i>s</i><i>&nbsp;</i><i>p</i><i>o</i><i>l</i><i>i</i><i>n</i><i>a</i></a>
+<nav class="rail-r" aria-label="projects"><a href="/childhood-home">01</a><a href="/artist-residency">02</a><a href="/village-church">03</a><span class="here">04</span><a class="sp" href="/about"><span lang="en">about</span><span lang="fr">à propos</span></a><button type="button" class="langbtn" onclick="setLang(!document.documentElement.classList.contains('fr'))"><span lang="en">fr</span><span lang="fr">en</span></button></nav>
 <div class="wrap">
 
   <header>
@@ -98,11 +131,13 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 
   <div class="gap" aria-hidden="true"></div>
 
+  <div class="intro">
   <h1>Home is a feeling</h1>
 
   <div class="lead">
     <p><span lang="en">The dollhouse, reconstructed from memory and from family archives. To enter it, you have to become one of the insects I loved as a child.</span><span lang="fr">La maison de poupée, reconstituée de mémoire et à partir des archives familiales. Pour y entrer, il faut devenir l’un des insectes que j’adorais enfant.</span></p>
     <p><span lang="en">Exploration game, duration: 5–10 min</span><span lang="fr">Jeu d’exploration, durée : 5–10 min</span></p>
+  </div>
   </div>
   <section class="figs">
     <figure>
