@@ -93,6 +93,53 @@
   html { overscroll-behavior: none; }
   .langbtn { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; }
   .langbtn:hover { background:#fff; color:#000; text-decoration:none; }
+
+  .cv li { display:grid; grid-template-columns:13ch 1fr; column-gap:16px; }
+  .cv .y { white-space:nowrap; }
+  .cv .y { margin-right:0; }
+  .rail-l, .rail-r { display:none; }
+  @media (min-width:1000px) {
+    header, .wrap > .gap:first-of-type { display:none; }
+    .rail-l, .rail-r { position:fixed; top:0; bottom:0; width:96px; z-index:3;
+      display:flex; align-items:center; justify-content:center; }
+    .rail-l > span, .rail-r > .rr { writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; }
+    .rail-l { left:0; text-decoration:none; font-size:13px; }
+    .rail-l:hover { background:none; color:#fff; }
+    .rail-r { right:0; font-size:13px; }
+    .rail-r .rr { display:flex; gap:12px; align-items:center; }
+    .rail-r a { text-decoration:none; }
+    .rail-r .here { background:#fff; color:#000; padding:3px 0; }
+    .rail-r .sp { margin-top:18px; }
+    .rail-r .langbtn { text-decoration:none; }
+    .wrap { max-width:1248px; padding:0 112px 28px; display:grid;
+      grid-template-columns:repeat(12,1fr); column-gap:24px; }
+    .wrap > * { grid-column:1 / -1; }
+    .intro { grid-column:1 / span 3; grid-row:1; position:sticky; top:0; align-self:start;
+      padding-top:96px; font-size:13px; line-height:22px; }
+    .intro .contact { margin-top:22px; }
+    .cv { grid-column:5 / -1; grid-row:1; margin:0; padding:96px 0 120px; font-size:13px; line-height:22px; }
+    .cv h3 { font-size:13px; margin:44px 0 10px; }
+    .cv h3:first-child { margin-top:0; }
+    .cv li { margin:0 0 8px; }
+  }
+
+  /* phone & tablet: the side rails become one slim top bar; images keep a light gallery rhythm */
+  @media (max-width:999px) {
+    header, .wrap > .gap:first-of-type { display:none; }
+    .rail-l, .rail-r { display:flex; position:fixed; top:0; height:44px; align-items:center; font-size:12px; }
+    .rail-l { left:0; right:0; z-index:5; padding:0 16px; background:#000; text-decoration:none; }
+    .rail-l:hover { background:#000; color:#fff; }
+    .rail-r { right:0; z-index:6; padding:0 16px; }
+    .rail-r .rr { display:flex; gap:10px; align-items:center; }
+    .rail-r a, .rail-r .langbtn { text-decoration:none; }
+    .rail-r .here { background:#fff; color:#000; padding:0 2px; }
+    .rail-r .sp { margin-left:8px; }
+    .wrap { padding:76px 16px 28px; }
+    h1 { text-align:left; margin:0 0 12px; }
+    .play { text-align:left; }
+    .cv { margin-top:36px; }
+    .pn, .sticker { display:none !important; }
+  }
 </style>
 <script>
 (function(){var d=document.documentElement;try{if(localStorage.getItem('lang')==='fr'){d.classList.add('fr');d.lang='fr';}}catch(e){}
@@ -102,6 +149,8 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 <style>sup{line-height:0;font-size:.7em}html.fr body [lang="en"],html:not(.fr) body [lang="fr"]{display:none!important}</style>
 </head>
 <body>
+<a class="rail-l" href="/"><span>serial experiments polina</span></a>
+<nav class="rail-r" aria-label="projects"><div class="rr"><a href="/childhood-home">01</a><a href="/artist-residency">02</a><a href="/village-church">03</a><a href="/dollhouse">04</a><span class="here sp"><span lang="en">about</span><span lang="fr">à propos</span></span><button type="button" class="langbtn" onclick="setLang(!document.documentElement.classList.contains('fr'))"><span lang="en">fr</span><span lang="fr">en</span></button></div></nav>
 <div class="wrap">
 
   <header>
@@ -111,8 +160,13 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 
   <div class="gap" aria-hidden="true"></div>
 
+  <div class="intro">
   <div class="lead">
     <p><span lang="en">Polina Burushina, artist based near Paris, France.</span><span lang="fr">Polina Burushina, artiste basée près de Paris, France.</span></p>
+  </div>
+  <section class="contact" aria-label="contact">
+    <p><a href="mailto:polina.burushina@gmail.com">polina.burushina@gmail.com</a></p>
+  </section>
   </div>
 
   <!-- HIDDEN (temporarily): TVs image
@@ -146,15 +200,13 @@ window.setLang=function(fr){d.classList.toggle('fr',fr);d.lang=fr?'fr':'en';try{
 
     <h3><span lang="en">publications &amp; press</span><span lang="fr">publications &amp; presse</span></h3>
     <ul>
-      <li><span class="y">2023</span><a href="https://ra.co/features/4275" target="_blank" rel="noopener">Resident Advisor</a>, <em>Tbilisi, Left Bank and a Club Scene in Evolution</em></li>
+      <li><span class="y">2023</span><span><a href="https://ra.co/features/4275" target="_blank" rel="noopener">Resident Advisor</a>, <em>Tbilisi, Left Bank and a Club Scene in Evolution</em></span></li>
       <li><span class="y">2023</span><span lang="en">DJ Mag UK, <em>United in Defiance</em>, No. 640</span><span lang="fr">DJ Mag UK, <em>United in Defiance</em>, n° 640</span></li>
       <li><span class="y">2023</span><span lang="en"><a href="https://collectartwork.org/post/artbook_volume2" target="_blank" rel="noopener"><em>101 Contemporary Artists, Vol. 2</em></a>, Collect Art, Tbilisi, Georgia, pp. 50–51</span><span lang="fr"><a href="https://collectartwork.org/post/artbook_volume2" target="_blank" rel="noopener"><em>101 Contemporary Artists, Vol. 2</em></a>, Collect Art, Tbilissi, Géorgie, p. 50–51</span></li>
     </ul>
   </section>
 
-  <section class="contact" aria-label="contact">
-    <p><a href="mailto:polina.burushina@gmail.com">polina.burushina@gmail.com</a></p>
-  </section>
+
 
   <div class="gap" aria-hidden="true"></div>
 
